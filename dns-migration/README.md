@@ -29,7 +29,15 @@ dig @a.gtld-servers.net example.com NS +norecurse +noall +authority
 dig @hera.ns.cloudflare.com example.com NS +norecurse +noall +answer
 ```
 
-## 3. 移行の前に、新旧の権威サーバーの答えを比べる
+## 3. 事業者を移す前に、DS の有無を調べる
+
+```bash
+dig @1.1.1.1 <ドメイン> DS +short
+```
+
+何も出なければ DS はありません。出る場合は、先に DS を消し、その TTL が切れるまで待ってから NS を変えます。
+
+## 4. 移行の前に、新旧の権威サーバーの答えを比べる
 
 ```bash
 dig @<古い権威サーバー> <名前> <種類> +norecurse +short
