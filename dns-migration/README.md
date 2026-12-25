@@ -14,6 +14,14 @@ dig @hera.ns.cloudflare.com example.com +norecurse +noall +answer
 
 見る所：2列目の TTL。権威サーバーは設定値、リゾルバーはそれぞれの残り時間を返します。
 
+## 切り替える前に、接続先を固定して試す
+
+```bash
+curl -s -o /dev/null -w '%{http_code} %{remote_ip}\n' --resolve example.com:443:104.20.23.154 https://example.com/
+```
+
+見る所：DNS に聞かず、指定した IP アドレスに接続します。移行では新しいサーバーのアドレスに置き換えます。
+
 ## 2. 親と子の NS の TTL
 
 ```bash
