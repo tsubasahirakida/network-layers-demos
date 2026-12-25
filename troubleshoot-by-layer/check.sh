@@ -79,7 +79,7 @@ code=$(curl -sS -o /dev/null -m 10 --noproxy '*' \
 status=$?
 # 35 と 60 は TLS の失敗。名前の不一致はここで分かる
 if [ "$status" -eq 35 ] || [ "$status" -eq 60 ]; then
-  echo "4 TLS: NG（curl の終了コード ${status}。証明書の名前など）"
+  echo "4 TLS: NG（curl で確かめ直した結果。終了コード ${status}。証明書の名前など）"
   exit 4
 fi
 if [ "$status" -ne 0 ]; then
