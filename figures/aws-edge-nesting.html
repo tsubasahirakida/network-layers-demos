@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 660px; font-family: 'Hiragino Sans', sans-serif; }
+  .box { box-sizing: border-box; display: flex; align-items: stretch; gap: 16px; border: 3px solid #222; border-radius: 12px; padding: 16px; min-width: 0; }
+  .head { width: 215px; flex: none; display: flex; flex-direction: column; justify-content: center; }
+  .name { font-size: 32px; font-weight: 700; }
+  .what { font-size: 26px; margin-top: 10px; }
+  .layer { font-size: 23px; margin-top: 16px; line-height: 1.5; }
+  #l2 { margin: 30px; width: 1540px; height: 540px; border-style: dashed; background: #f2f2f2; }
+  #l3 { flex: 1; background: #e3f0fb; }
+  #l4 { flex: 1; background: #e6f4e4; }
+  #tls { flex: 1; background: #efe6fb; }
+  #l7 { flex: 1; flex-direction: column; justify-content: center; background: #fff3d6; border: 10px solid #000; }
+  #l7 > .name::before { content: '★ '; }
+  code { font-family: Menlo, monospace; font-size: 24px; background: #fff; border: 2px solid #999; border-radius: 6px; padding: 12px; margin-top: 16px; white-space: pre; line-height: 1.5; }
+  .caption { font-size: 27px; text-align: center; margin-top: -8px; }
+</style>
+<body>
+  <div class="box" id="l2">
+    <div class="head">
+      <div class="name">イーサネット</div>
+      <div class="what">MAC アドレス</div>
+      <div class="layer">リンク層<br>L2</div>
+    </div>
+    <div class="box" id="l3">
+      <div class="head">
+        <div class="name">IP</div>
+        <div class="what">IP アドレス</div>
+        <div class="layer">インターネット層<br>L3</div>
+      </div>
+      <div class="box" id="l4">
+        <div class="head">
+          <div class="name">TCP</div>
+          <div class="what">ポート番号</div>
+          <div class="layer">トランスポート層<br>L4</div>
+        </div>
+        <div class="box" id="tls">
+          <div class="head">
+            <div class="name">TLS</div>
+            <div class="what">暗号化</div>
+            <div class="layer">CloudFront が<br>ここで解く</div>
+          </div>
+          <div class="box" id="l7">
+            <div class="name">HTTP の文章</div>
+            <div class="layer">アプリケーション層　L7</div>
+            <code>GET /admin/index.html
+Host: …cloudfront.net</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caption">CloudFront と WAF が読むのは、TLS を解いた内側の HTTP（★）</div>
+</body>
+</html>
