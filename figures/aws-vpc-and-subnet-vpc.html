@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 900px; font-family: 'Hiragino Sans', sans-serif; }
+  svg { display: block; }
+  text { fill: #111; }
+  .t { font-size: 30px; font-weight: 700; }
+  .s { font-size: 25px; }
+  .m { font-size: 23px; font-family: Menlo, monospace; }
+  .box { fill: #fff; stroke: #222; stroke-width: 3; }
+</style>
+<body>
+<svg width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker>
+  </defs>
+  <rect x="650" y="15" width="300" height="70" rx="12" class="box"/>
+  <text x="800" y="60" text-anchor="middle" class="t">インターネット</text>
+
+  <rect x="30" y="160" width="1540" height="720" rx="18" fill="#f4f4f4" stroke="#222" stroke-width="3"/>
+  <text x="55" y="205" class="t">VPC　10.15.0.0/16</text>
+
+  <rect x="650" y="125" width="300" height="80" rx="12" fill="#e3f0fb" stroke="#222" stroke-width="4"/>
+  <text x="800" y="175" text-anchor="middle" class="t">Internet Gateway</text>
+  <line x1="800" y1="125" x2="800" y2="88" stroke="#111" stroke-width="4" marker-end="url(#a)"/>
+
+  <rect x="60" y="250" width="700" height="600" rx="14" fill="#e6f4e4" stroke="#222" stroke-width="3"/>
+  <text x="85" y="295" class="t">パブリックサブネット</text>
+  <text x="85" y="330" class="s">10.15.1.0/24</text>
+  <rect x="90" y="355" width="640" height="145" rx="10" class="box"/>
+  <text x="110" y="392" class="s">ルートテーブル</text>
+  <text x="110" y="432" class="m">10.15.0.0/16 → local</text>
+  <text x="110" y="472" class="m">0.0.0.0/0    → Internet Gateway</text>
+  <rect x="90" y="560" width="280" height="110" rx="10" class="box"/>
+  <text x="230" y="607" text-anchor="middle" class="t">EC2</text>
+  <text x="230" y="645" text-anchor="middle" class="s">パブリック IP あり</text>
+  <rect x="430" y="560" width="300" height="110" rx="10" fill="#fff3d6" stroke="#222" stroke-width="4"/>
+  <text x="580" y="607" text-anchor="middle" class="t">NAT Gateway</text>
+  <text x="580" y="645" text-anchor="middle" class="s">Elastic IP</text>
+
+  <rect x="840" y="250" width="700" height="600" rx="14" fill="#eee8f8" stroke="#222" stroke-width="3"/>
+  <text x="865" y="295" class="t">プライベートサブネット</text>
+  <text x="865" y="330" class="s">10.15.2.0/24</text>
+  <rect x="870" y="355" width="640" height="145" rx="10" class="box"/>
+  <text x="890" y="392" class="s">ルートテーブル</text>
+  <text x="890" y="432" class="m">10.15.0.0/16 → local</text>
+  <text x="890" y="472" class="m">0.0.0.0/0    → NAT Gateway</text>
+  <rect x="1050" y="560" width="280" height="110" rx="10" class="box"/>
+  <text x="1190" y="607" text-anchor="middle" class="t">EC2</text>
+  <text x="1190" y="645" text-anchor="middle" class="s">プライベート IP だけ</text>
+
+  <path d="M1050,615 L735,615" fill="none" stroke="#111" stroke-width="5" marker-end="url(#a)"/>
+  <text x="950" y="600" text-anchor="middle" class="s">外向き ①</text>
+  <path d="M640,560 L640,530 L800,530 L800,208" fill="none" stroke="#111" stroke-width="5" marker-end="url(#a)"/>
+  <text x="810" y="420" class="s">②</text>
+  <path d="M230,560 L230,530 L45,530 L45,232 L580,232 L580,165 L647,165" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="14 8" marker-end="url(#a)"/>
+  <text x="90" y="720" class="s">破線：パブリック側の EC2 は、直接 Internet Gateway へ</text>
+  <text x="870" y="720" class="s">実線：プライベート側の EC2 は、NAT Gateway を経由</text>
+</svg>
+</body>
+</html>

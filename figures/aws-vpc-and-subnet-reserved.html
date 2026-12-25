@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 420px; font-family: 'Hiragino Sans', sans-serif; }
+  .title { font-size: 34px; font-weight: 700; margin: 24px 40px 18px; }
+  .row { display: flex; margin: 0 40px; gap: 8px; }
+  .c { box-sizing: border-box; height: 220px; border: 3px solid #222; border-radius: 10px; text-align: center; padding-top: 22px; font-size: 25px; line-height: 1.5; }
+  .r { width: 232px; background: repeating-linear-gradient(45deg, #fff, #fff 10px, #e2e2e2 10px, #e2e2e2 20px); border-width: 5px; }
+  .u { flex: 1; background: #e6f4e4; }
+  b { display: block; font-size: 34px; font-family: Menlo, monospace; }
+  span { background: #fff; padding: 0 6px; }
+  .note { margin: 20px 40px; font-size: 26px; }
+</style>
+<body>
+  <div class="title">サブネット 10.15.1.0/24（256個）の中身</div>
+  <div class="row">
+    <div class="c r"><b><span>.0</span></b><span>ネットワーク<br>アドレス</span></div>
+    <div class="c r"><b><span>.1</span></b><span>VPC の<br>ルーター</span></div>
+    <div class="c r"><b><span>.2</span></b><span>予約<br>（DNS 用）</span></div>
+    <div class="c r"><b><span>.3</span></b><span>将来の<br>ために予約</span></div>
+    <div class="c u"><b>.4 〜 .254</b>使えるアドレス<br>251個</div>
+    <div class="c r"><b><span>.255</span></b><span>ブロードキャスト<br>（非対応）</span></div>
+  </div>
+  <div class="note">斜線は予約されていて使えない5個。DNS のサーバーの実際のアドレスは、VPC の範囲の +2（この例では 10.15.0.2）</div>
+</body>
+</html>
