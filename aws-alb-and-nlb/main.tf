@@ -298,7 +298,7 @@ resource "aws_lb_target_group_attachment" "nlb" {
   target_id        = each.value.id
 }
 
-# NLB のリスナーには、パスで振り分けるルールの欄がない
+# NLB のルールの条件に、パスはない
 resource "aws_lb_listener" "nlb_tcp" {
   count = var.enable_nlb ? 1 : 0
 

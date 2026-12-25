@@ -38,7 +38,7 @@ curl -sS -o /dev/null -w '%{http_code} %{time_total}\n' http://<alb-dns-name>/
 | 504（接続できない） | `apply` に `-var allow_alb=false` を足す | 指定を外して `apply` |
 | NLB を足す | `apply` に `-var enable_nlb=true` を足す | そのまま `destroy` |
 
-`user_data.sh` のサーバーは、`X-Forwarded-For` があるリクエスト（ALB 経由）では、応答のたびに接続を閉じます。ALB がターゲットとの接続を使い回すと、セキュリティグループを変えても、すぐには 504 にならないためです。
+`user_data.sh` のサーバーは、`X-Forwarded-For` があるリクエスト（ALB 経由）では、応答のたびに接続を閉じます。ALB がターゲットとの接続を使い回すと、セキュリティグループを変えても、すぐには 504 にならないことがあるためです。
 
 ## 片付け
 

@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type', 'text/plain')
         self.send_header('Content-Length', str(len(body)))
         # ALB 経由（X-Forwarded-For がある）のときは、応答のたびに接続を閉じる。
-        # 使い回しの接続が残ると、セキュリティグループを変えても 504 にならないため
+        # 使い回しの接続が残ると、セキュリティグループを変えても、すぐには 504 にならないことがあるため
         if self.headers.get('X-Forwarded-For'):
             self.send_header('Connection', 'close')
         self.end_headers()

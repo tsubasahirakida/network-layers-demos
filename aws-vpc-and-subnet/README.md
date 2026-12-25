@@ -36,7 +36,7 @@ aws ssm get-command-invocation --profile personal --region ap-northeast-1 --comm
 ```json
 {
   "commands": [
-    "setsid nohup bash -c 'sleep 90; { date -u +%T; echo \"$ ip route\"; ip route; echo \"$ curl -sS -m 10 https://checkip.amazonaws.com\"; curl -sS -m 10 https://checkip.amazonaws.com; echo \"exit=$?\"; } > /tmp/noroute.log 2>&1' > /dev/null 2>&1 &"
+    "setsid nohup bash -c 'sleep 90; { echo \"$ ip route\"; ip route; echo \"$ curl -sS -m 10 https://checkip.amazonaws.com\"; curl -sS -m 10 https://checkip.amazonaws.com; echo \"exit=$?\"; } > /tmp/noroute.log 2>&1' > /dev/null 2>&1 &"
   ]
 }
 ```
