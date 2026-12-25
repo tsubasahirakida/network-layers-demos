@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 640px; font-family: 'Hiragino Sans', sans-serif; }
+  svg { display: block; }
+  text { fill: #111; }
+  .t { font-size: 30px; font-weight: 700; }
+  .s { font-size: 25px; }
+  .m { font-size: 23px; font-family: Menlo, monospace; }
+  .box { fill: #fff; stroke: #222; stroke-width: 3; }
+</style>
+<body>
+<svg width="1600" height="640" viewBox="0 0 1600 640">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker>
+  </defs>
+  <rect x="20" y="240" width="230" height="140" rx="12" class="box"/>
+  <text x="135" y="320" text-anchor="middle" class="t">クライアント</text>
+
+  <rect x="420" y="50" width="650" height="540" rx="16" fill="#fff3d6" stroke="#222" stroke-width="4"/>
+  <text x="445" y="100" class="t">ALB</text>
+  <rect x="450" y="130" width="230" height="400" rx="12" class="box"/>
+  <text x="565" y="310" text-anchor="middle" class="t">リスナー</text>
+  <text x="565" y="355" text-anchor="middle" class="s">HTTP : 80</text>
+  <rect x="730" y="150" width="310" height="150" rx="12" class="box"/>
+  <text x="885" y="200" text-anchor="middle" class="t">ルール（10）</text>
+  <text x="885" y="250" text-anchor="middle" class="m">path = /api/*</text>
+  <rect x="730" y="360" width="310" height="150" rx="12" class="box"/>
+  <text x="885" y="410" text-anchor="middle" class="t">デフォルト</text>
+  <text x="885" y="460" text-anchor="middle" class="s">ほかのすべて</text>
+
+  <rect x="1250" y="150" width="330" height="150" rx="12" fill="#e6f4e4" stroke="#222" stroke-width="3"/>
+  <text x="1415" y="200" text-anchor="middle" class="t">api</text>
+  <text x="1415" y="245" text-anchor="middle" class="s">ターゲットグループ</text>
+  <text x="1415" y="280" text-anchor="middle" class="s">EC2（api）</text>
+  <rect x="1250" y="360" width="330" height="150" rx="12" fill="#e6f4e4" stroke="#222" stroke-width="3"/>
+  <text x="1415" y="410" text-anchor="middle" class="t">web</text>
+  <text x="1415" y="455" text-anchor="middle" class="s">ターゲットグループ</text>
+  <text x="1415" y="490" text-anchor="middle" class="s">EC2（web）</text>
+
+  <line x1="255" y1="310" x2="445" y2="310" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <text x="335" y="285" text-anchor="middle" class="t">接続1</text>
+  <line x1="682" y1="225" x2="725" y2="225" stroke="#111" stroke-width="4" marker-end="url(#a)"/>
+  <line x1="682" y1="435" x2="725" y2="435" stroke="#111" stroke-width="4" marker-end="url(#a)"/>
+  <line x1="1045" y1="225" x2="1245" y2="225" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <line x1="1045" y1="435" x2="1245" y2="435" stroke="#111" stroke-width="6" marker-end="url(#a)"/>
+  <text x="1160" y="200" text-anchor="middle" class="t">接続2</text>
+  <text x="1160" y="410" text-anchor="middle" class="t">接続2</text>
+</svg>
+</body>
+</html>

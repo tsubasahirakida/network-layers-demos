@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 720px; font-family: 'Hiragino Sans', sans-serif; }
+  .wrap { display: flex; gap: 40px; padding: 20px 30px; }
+  .col { width: 750px; }
+  h2 { font-size: 36px; margin: 0 0 16px; text-align: center; }
+  .box { box-sizing: border-box; border: 3px solid #222; border-radius: 12px; padding: 14px 18px; }
+  .name { font-size: 30px; font-weight: 700; margin-bottom: 12px; }
+  .l3 { background: #e3f0fb; }
+  .l4 { background: #e6f4e4; }
+  .l7 { background: #fff3d6; font-size: 26px; line-height: 1.7; min-height: 190px; }
+  .l7 .name { margin-bottom: 4px; }
+  .read { border: 9px solid #000; }
+  .read > .name::before { content: '★ '; }
+  .skip { border: 3px dashed #555; background: repeating-linear-gradient(45deg, #fff, #fff 12px, #e6e6e6 12px, #e6e6e6 24px); }
+  .skip span { background: #fff; padding: 2px 8px; }
+  .note { font-size: 27px; text-align: center; margin-top: 16px; }
+</style>
+<body>
+<div class="wrap">
+  <div class="col">
+    <h2>ALB（L7 まで読む）</h2>
+    <div class="box l3 read"><div class="name">IP：IP アドレス（L3）</div>
+      <div class="box l4 read"><div class="name">TCP：ポート番号（L4）</div>
+        <div class="box l7 read"><div class="name">HTTP の文章（L7）</div>Host、パス、ヘッダー、メソッド</div>
+      </div>
+    </div>
+    <div class="note">パスやホスト名で振り分けられる</div>
+  </div>
+  <div class="col">
+    <h2>NLB（L4 まで読む）</h2>
+    <div class="box l3 read"><div class="name">IP：IP アドレス（L3）</div>
+      <div class="box l4 read"><div class="name">TCP：ポート番号（L4）</div>
+        <div class="box l7 skip"><div class="name"><span>HTTP の文章（L7）</span></div><span>読まずに、そのまま後ろへ渡す</span></div>
+      </div>
+    </div>
+    <div class="note">接続を単位に振り分ける</div>
+  </div>
+</div>
+</body>
+</html>
