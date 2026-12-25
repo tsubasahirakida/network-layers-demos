@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 700px; font-family: 'Hiragino Sans', sans-serif; }
+  .box { box-sizing: border-box; display: flex; align-items: stretch; gap: 16px; border: 3px solid #222; border-radius: 12px; padding: 16px; }
+  .head { width: 215px; flex: none; display: flex; flex-direction: column; justify-content: center; }
+  .name { font-size: 32px; font-weight: 700; }
+  .what { font-size: 26px; margin-top: 10px; }
+  .layer { font-size: 23px; margin-top: 16px; line-height: 1.5; }
+  #l2 { margin: 30px; width: 1540px; height: 540px; border-style: dashed; background: #f2f2f2; }
+  #l3 { flex: 1; background: #e3f0fb; }
+  #l4 { flex: 1; background: #e6f4e4; }
+  #tls { flex: 1; background: #efe6fb; border: 10px solid #000; }
+  #tls > .head > .name::before { content: '★ '; }
+  #l7 { flex: 1; flex-direction: column; justify-content: center; background: repeating-linear-gradient(45deg, #fff3d6 0 14px, #d9cba3 14px 22px); }
+  #l7 .name, #l7 .layer { background: #fff; padding: 4px 10px; align-self: flex-start; border-radius: 6px; }
+  code { font-family: Menlo, monospace; font-size: 25px; background: #fff; border: 2px solid #999; border-radius: 6px; padding: 12px; margin-top: 16px; white-space: pre; line-height: 1.5; }
+  .caption { font-size: 27px; text-align: center; margin-top: -6px; line-height: 1.6; }
+</style>
+<body>
+  <div class="box" id="l2">
+    <div class="head">
+      <div class="name">イーサネット</div>
+      <div class="what">MAC アドレス</div>
+      <div class="layer">L2</div>
+    </div>
+    <div class="box" id="l3">
+      <div class="head">
+        <div class="name">IP</div>
+        <div class="what">IP アドレス</div>
+        <div class="layer">L3</div>
+      </div>
+      <div class="box" id="l4">
+        <div class="head">
+          <div class="name">TCP</div>
+          <div class="what">ポート番号</div>
+          <div class="layer">L4</div>
+        </div>
+        <div class="box" id="tls">
+          <div class="head">
+            <div class="name">TLS</div>
+            <div class="what">暗号化</div>
+            <div class="layer">層の番号は<br>付いていない</div>
+          </div>
+          <div class="box" id="l7">
+            <div class="name">HTTP の文章</div>
+            <div class="layer">アプリケーション層　L7</div>
+            <code>GET / HTTP/1.1
+Host: 127.0.0.1:3443</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caption">斜線の範囲が暗号化される。外側の IP と TCP のヘッダーは読める<br>（接続の最初に TLS どうしでやり取りするメッセージの一部は、暗号化されない）</div>
+</body>
+</html>
