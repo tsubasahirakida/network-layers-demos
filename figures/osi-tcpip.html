@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 890px; font-family: 'Hiragino Sans', sans-serif; }
+  .grid { display: grid; grid-template-columns: 560px 110px 560px 270px; grid-template-rows: 70px repeat(7, 100px); row-gap: 10px; margin: 20px 40px; }
+  .head { font-size: 32px; font-weight: 700; text-align: center; align-self: center; }
+  .cell { box-sizing: border-box; border: 3px solid #222; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 30px; text-align: center; line-height: 1.4; }
+  .upper { background: #fff3d6; }
+  .l4 { background: #e6f4e4; }
+  .l3 { background: #e3f0fb; }
+  .l2 { background: #f2f2f2; }
+  .none { border-style: dashed; color: #444; }
+  .merged { border-width: 8px; font-weight: 700; }
+  .arrow { display: flex; align-items: center; justify-content: center; font-size: 46px; }
+  .side { display: flex; align-items: center; padding-left: 24px; font-size: 27px; line-height: 1.5; }
+</style>
+<body>
+  <div class="grid">
+    <div class="head" style="grid-column:1">OSI 参照モデル（7層）</div>
+    <div class="head" style="grid-column:3">TCP/IP（RFC 1122 の4層）</div>
+    <div class="cell upper" style="grid-column:1;grid-row:2">L7　アプリケーション層</div>
+    <div class="cell upper" style="grid-column:1;grid-row:3">L6　プレゼンテーション層</div>
+    <div class="cell upper" style="grid-column:1;grid-row:4">L5　セッション層</div>
+    <div class="cell l4" style="grid-column:1;grid-row:5">L4　トランスポート層</div>
+    <div class="cell l3" style="grid-column:1;grid-row:6">L3　ネットワーク層</div>
+    <div class="cell l2" style="grid-column:1;grid-row:7">L2　データリンク層</div>
+    <div class="cell l2" style="grid-column:1;grid-row:8">L1　物理層</div>
+    <div class="arrow" style="grid-column:2;grid-row:2 / 5">→</div>
+    <div class="arrow" style="grid-column:2;grid-row:5">→</div>
+    <div class="arrow" style="grid-column:2;grid-row:6">→</div>
+    <div class="arrow" style="grid-column:2;grid-row:7">→</div>
+    <div class="cell upper merged" style="grid-column:3;grid-row:2 / 5">★ アプリケーション層<br>HTTP、DNS、SMTP など</div>
+    <div class="cell l4" style="grid-column:3;grid-row:5">トランスポート層<br>TCP、UDP</div>
+    <div class="cell l3" style="grid-column:3;grid-row:6">インターネット層<br>IP、ICMP</div>
+    <div class="cell l2" style="grid-column:3;grid-row:7">リンク層<br>イーサネットなど</div>
+    <div class="cell none" style="grid-column:3;grid-row:8">4層では別の層として数えない</div>
+    <div class="side" style="grid-column:4;grid-row:2 / 5">3つ分の仕事が<br>1つの層にまとまる</div>
+  </div>
+</body>
+</html>
