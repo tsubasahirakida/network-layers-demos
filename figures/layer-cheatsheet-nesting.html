@@ -64,7 +64,7 @@ Host: a.example.test</code>
 
   <div class="title">どこまで読むか（代表例）</div>
   <div class="bar" style="top: 638px; width: 530px;">ルーター：IP まで（L3）</div>
-  <div class="bar" style="top: 714px; width: 815px;">NLB の TCP リスナー、セキュリティグループ、NACL：L4 まで</div>
+  <div class="bar" style="top: 714px; width: 795px;">NLB の TCP リスナー、セキュリティグループ、NACL：L4 まで</div>
   <div class="bar" style="top: 790px; width: 1540px;">ALB、CloudFront、AWS WAF：HTTP の中身まで（L7）。HTTPS は TLS を解いた後に読む</div>
 
   <div class="note">DNS はこの入れ子の1つの段ではなく、接続の前に行う別の通信（第11〜14章）。QUIC は TLS を含んで UDP の上に載る（第7章）。</div>
