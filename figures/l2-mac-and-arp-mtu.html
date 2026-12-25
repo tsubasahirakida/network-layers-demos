@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 560px; font-family: 'Hiragino Sans', sans-serif; }
+  .title { font-size: 31px; font-weight: 700; margin: 26px 30px 10px; }
+  .bar { display: flex; margin: 0 30px; height: 100px; }
+  .seg { box-sizing: border-box; border: 3px solid #222; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 27px; line-height: 1.35; flex: none; }
+  .eth { width: 250px; border-style: dashed; background: #f2f2f2; }
+  .ip { width: 190px; background: #e3f0fb; }
+  .l4 { width: 190px; background: #e6f4e4; }
+  .data { width: 910px; background: #fff3d6; font-weight: 700; }
+  .brace { margin: 8px 30px 0 280px; width: 1290px; border-top: 6px solid #000; text-align: center; font-size: 30px; font-weight: 700; padding-top: 6px; }
+  .note { font-size: 25px; text-align: center; margin-top: 20px; }
+</style>
+<body>
+  <div class="title">TCP で送るとき：MSS = 1500 − 20 − 20 = 1460</div>
+  <div class="bar">
+    <div class="seg eth">イーサネットの<br>ヘッダー</div>
+    <div class="seg ip">IP<br>20 バイト</div>
+    <div class="seg l4">TCP<br>20 バイト</div>
+    <div class="seg data">データ 1460 バイト（MSS）</div>
+  </div>
+  <div class="brace">MTU 1500 バイト（イーサネットのヘッダーは含まない）</div>
+  <div class="title">ping で送るとき：-s 1472 が上限</div>
+  <div class="bar">
+    <div class="seg eth">イーサネットの<br>ヘッダー</div>
+    <div class="seg ip">IP<br>20 バイト</div>
+    <div class="seg l4">ICMP<br>8 バイト</div>
+    <div class="seg data">-s で指定するデータ 1472 バイト</div>
+  </div>
+  <div class="brace">MTU 1500 バイト</div>
+  <div class="note">箱の幅は大きさに比例していない。IP と TCP のヘッダーは、追加の項目がない場合の大きさ</div>
+</body>
+</html>
