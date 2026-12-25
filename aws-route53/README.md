@@ -19,6 +19,23 @@ aws route53 get-hosted-zone --profile personal \
   --query "DelegationSet.NameServers"
 ```
 
+自動で作られた NS と SOA を含むレコードの一覧を見ます。
+
+```bash
+aws route53 list-resource-record-sets --profile personal \
+  --hosted-zone-id "$(terraform output -raw zone_id)" \
+  --query "ResourceRecordSets[].[Name,Type,TTL,ResourceRecords[0].Value,AliasTarget.DNSName]" \
+  --output text
+```
+
+apex の CNAME が拒否されることを確かめます（`InvalidChangeBatch` のエラーになります）。
+
+```bash
+aws route53 change-resource-record-sets --profile personal \
+  --hosted-zone-id "$(terraform output -raw zone_id)" \
+  --change-batch '{"Changes":[{"Action":"CREATE","ResourceRecordSet":{"Name":"network-layers-book.example","Type":"CNAME","TTL":300,"ResourceRecords":[{"Value":"www.network-layers-book.example"}]}}]}'
+```
+
 表示されたネームサーバーの1つを `<ネームサーバー>` に入れます。
 
 ```bash
