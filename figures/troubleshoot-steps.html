@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <style>
   html, body { margin: 0; background: #fff; color: #111; }
-  body { width: 1600px; height: 900px; font-family: 'Hiragino Sans', sans-serif; }
+  body { width: 1600px; height: 970px; font-family: 'Hiragino Sans', sans-serif; }
   .title { font-size: 30px; margin: 26px 30px 14px; }
   table { margin: 0 30px; width: 1540px; border-collapse: collapse; table-layout: fixed; }
   th { font-size: 27px; font-weight: 700; padding: 12px; border: 3px solid #222; background: #eee; }
@@ -27,8 +27,9 @@
     <tr class="a"><td><span class="step">① 名前</span><br><span class="layer">DNS（接続の前の通信）</span></td><td><code>dig @1.1.1.1 ホスト名</code></td><td>IP アドレスが分からない</td><td class="exit">6</td></tr>
     <tr class="b"><td><span class="step">② 経路</span><br><span class="layer">L3　IP</span></td><td><code>route -n get IPアドレス</code><br><code>ping</code> ／ <code>traceroute</code></td><td>出す先がない、<br>または途中で返事がない</td><td class="exit">7<span class="note">か</span>28</td></tr>
     <tr class="c"><td><span class="step">③ ポート</span><br><span class="layer">L4　TCP</span></td><td><code>nc -vz -G 5 ホスト ポート</code></td><td>断られた（refused）か、<br>返事がない（timeout）</td><td class="exit">7<span class="note">か</span>28</td></tr>
-    <tr class="d"><td><span class="step">④ TLS</span><br><span class="layer">層の番号はない</span></td><td><code>openssl s_client -connect<br>ホスト:ポート</code></td><td>ハンドシェイクの失敗、<br>または証明書の検証の失敗</td><td class="exit">35<span class="note">か</span>60</td></tr>
+    <tr class="d"><td><span class="step">④ TLS</span><br><span class="layer">層の番号はない</span></td><td><code>openssl s_client<br>-connect ホスト:443<br>-servername ホスト</code></td><td>ハンドシェイクの失敗、<br>または証明書の検証の失敗</td><td class="exit">35<span class="note">か</span>60</td></tr>
     <tr class="e"><td><span class="step">⑤ HTTP</span><br><span class="layer">L7</span></td><td><code>curl -v URL</code></td><td>返事がない、または<br>4xx・5xx が返る</td><td class="exit">28・52<span class="note">-f を付けると</span>22</td></tr>
   </table>
+  <div class="title">28（時間切れ）は、表にない ① と ④ も含めて、どの段でも出る</div>
 </body>
 </html>

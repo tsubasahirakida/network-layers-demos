@@ -68,7 +68,7 @@ if [ "$scheme" = https ]; then
     echo "4 TLS: NG（証明書の検証 ${verify}）"
     exit 4
   fi
-  echo "4 TLS: OK（証明書の検証 ${verify}）"
+  echo "4 TLS: OK（証明書の検証 ${verify}。名前の一致は次の curl で確かめる）"
 else
   echo "4 TLS: 省略（http）"
 fi
@@ -77,6 +77,11 @@ fi
 code=$(curl -sS -o /dev/null -m 10 --noproxy '*' \
   --resolve "$host:$port:$ip" -w '%{http_code}' "$scheme://$host:$port$path")
 status=$?
+# 35 と 60 は TLS の失敗。名前の不一致はここで分かる
+if [ "$status" -eq 35 ] || [ "$status" -eq 60 ]; then
+  echo "4 TLS: NG（curl の終了コード ${status}。証明書の名前など）"
+  exit 4
+fi
 if [ "$status" -ne 0 ]; then
   echo "5 HTTP: NG（curl の終了コード ${status}）"
   exit 5
