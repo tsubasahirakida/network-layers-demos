@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { width: 1600px; height: 800px; font-family: 'Hiragino Sans', sans-serif; }
+  svg { display: block; }
+  text { fill: #111; }
+  .name { font-size: 31px; font-weight: 700; }
+  .what { font-size: 27px; }
+  .small { font-size: 24px; }
+  .aws { font-size: 27px; font-weight: 700; }
+  .box { stroke: #222; stroke-width: 3; }
+  .hl { stroke: #000; stroke-width: 8; }
+</style>
+<body>
+<svg width="1600" height="800" viewBox="0 0 1600 800">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#111"/>
+    </marker>
+  </defs>
+
+  <rect class="box" x="30" y="300" width="300" height="220" rx="14" fill="#f2f2f2"/>
+  <text class="name" x="180" y="355" text-anchor="middle">スタブリゾルバー</text>
+  <text class="small" x="180" y="400" text-anchor="middle">EC2 の OS の中</text>
+  <text class="what" x="180" y="465" text-anchor="middle">1回聞くだけ</text>
+
+  <rect class="box hl" x="500" y="200" width="460" height="430" rx="14" fill="#e3f0fb"/>
+  <text class="name" x="730" y="252" text-anchor="middle">フルサービスリゾルバー</text>
+  <text class="aws" x="730" y="300" text-anchor="middle">★ Route 53 VPC Resolver</text>
+  <text class="small" x="730" y="340" text-anchor="middle">VPC の CIDR の先頭 +2</text>
+  <rect x="540" y="370" width="380" height="96" rx="10" fill="#fff" stroke="#222" stroke-width="3" stroke-dasharray="10 7"/>
+  <text class="what" x="730" y="410" text-anchor="middle">キャッシュ</text>
+  <text class="small" x="730" y="448" text-anchor="middle">TTL の間だけ覚える</text>
+  <rect x="540" y="486" width="380" height="120" rx="10" fill="#fff3d6" stroke="#000" stroke-width="6"/>
+  <text class="aws" x="730" y="530" text-anchor="middle">★ プライベートホストゾーン</text>
+  <text class="small" x="730" y="572" text-anchor="middle">関連付けた VPC の中だけ</text>
+
+  <line x1="332" y1="385" x2="492" y2="385" stroke="#111" stroke-width="4" marker-end="url(#a)"/>
+  <text class="small" x="415" y="366" text-anchor="middle">質問</text>
+  <line x1="492" y1="450" x2="336" y2="450" stroke="#111" stroke-width="4" marker-end="url(#a)"/>
+  <text class="small" x="415" y="490" text-anchor="middle">答え</text>
+
+  <text class="name" x="1330" y="40" text-anchor="middle">権威サーバー（答えを持つ）</text>
+
+  <rect class="box" x="1100" y="65" width="460" height="130" rx="14" fill="#fff3d6"/>
+  <text class="name" x="1330" y="140" text-anchor="middle">ルート</text>
+  <rect class="box" x="1100" y="255" width="460" height="130" rx="14" fill="#fff3d6"/>
+  <text class="name" x="1330" y="330" text-anchor="middle">com</text>
+  <rect class="box hl" x="1100" y="455" width="460" height="200" rx="14" fill="#fff3d6"/>
+  <text class="name" x="1330" y="510" text-anchor="middle">example.com</text>
+  <text class="aws" x="1330" y="565" text-anchor="middle">★ Route 53 の</text>
+  <text class="aws" x="1330" y="610" text-anchor="middle">パブリックホストゾーン</text>
+
+  <line x1="964" y1="250" x2="1094" y2="140" stroke="#111" stroke-width="4" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="name" x="985" y="180">①</text>
+  <line x1="964" y1="320" x2="1094" y2="320" stroke="#111" stroke-width="4" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="name" x="1010" y="305">②</text>
+  <line x1="964" y1="460" x2="1094" y2="545" stroke="#111" stroke-width="4" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="name" x="1030" y="478">③</text>
+
+  <rect class="box hl" x="1100" y="682" width="460" height="108" rx="14" fill="#efe6fb"/>
+  <text class="name" x="1330" y="727" text-anchor="middle">レジストラ</text>
+  <text class="aws" x="1330" y="770" text-anchor="middle">★ Route 53 のドメイン登録</text>
+  <path d="M1562 736 H1584 V320 H1568" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="12 7" marker-end="url(#a)"/>
+  <text class="small" x="1076" y="722" text-anchor="end">点線：親の com に</text>
+  <text class="small" x="1076" y="756" text-anchor="end">NS を書いてもらう</text>
+</svg>
+</body>
+</html>
