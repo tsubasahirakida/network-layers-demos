@@ -34,7 +34,7 @@ curl -sS -m 5 http://127.0.0.1:3100/slow
 中継を通す場合。
 
 ```bash
-curl -s -o /dev/null -w '%{url} %{http_code} %{time_total}\n' http://127.0.0.1:3101/empty http://127.0.0.1:3101/down http://127.0.0.1:3101/app/close http://127.0.0.1:3101/blackhole http://127.0.0.1:3101/app/slow
+curl -s -o /dev/null -w '%{http_code} %{time_total} %{url}\n' 'http://127.0.0.1:3101/{empty,down,app/close,blackhole,app/slow}'
 ```
 
 中継のターミナルには、中継が見た原因が出ます。
