@@ -43,7 +43,7 @@ aws s3api list-buckets --profile personal --query "Buckets[].Name"
 
 ## 見る所
 
-- `x-cache`、`server`、`age` のヘッダーで、キャッシュ、S3、CloudFront のどれが返したかが分かる
+- `x-cache`、`server`、`age` のヘッダーで、キャッシュ、S3、CloudFront のどれが返したかが分かる（WAF が止めたかどうかは、ヘッダーだけでは決められない）
 - 証明書の名前は `*.cloudfront.net`
 - 同じ条件の接続でも、パスが `/admin` だと WAF が `403` を返す
 - 存在しないパスの `403` は S3 が返す（`server: AmazonS3`）

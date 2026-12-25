@@ -36,7 +36,7 @@ aws route53 change-resource-record-sets --profile personal \
   --change-batch '{"Changes":[{"Action":"CREATE","ResourceRecordSet":{"Name":"network-layers-book.example","Type":"CNAME","TTL":300,"ResourceRecords":[{"Value":"www.network-layers-book.example"}]}}]}'
 ```
 
-表示されたネームサーバーの1つを `<ネームサーバー>` に入れます。
+最初の `get-hosted-zone` で表示されたネームサーバーの1つを `<ネームサーバー>` に入れます。
 
 ```bash
 dig @<ネームサーバー> www.network-layers-book.example +norecurse
