@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 900px; font-family: 'Hiragino Sans', sans-serif; position: relative; }
+  .box { box-sizing: border-box; display: flex; align-items: stretch; gap: 14px; border: 3px solid #222; border-radius: 12px; padding: 14px; min-width: 0; }
+  .head { width: 236px; flex: none; display: flex; flex-direction: column; justify-content: center; }
+  .name { font-size: 31px; font-weight: 700; }
+  .layer { font-size: 23px; margin-top: 4px; }
+  .what { font-size: 23px; margin-top: 20px; line-height: 1.65; border-top: 2px solid #555; padding-top: 14px; }
+  .ch { font-size: 22px; margin-top: 14px; font-weight: 700; }
+  #l2 { position: absolute; left: 30px; top: 30px; width: 1540px; height: 540px; border-style: dashed; background: #f2f2f2; }
+  #l3 { flex: 1; background: #e3f0fb; }
+  #l4 { flex: 1; background: #e6f4e4; }
+  #tls { flex: 1; background: #efe6fb; }
+  #l7 { flex: 1; flex-direction: column; justify-content: center; gap: 0; background: #fff3d6; }
+  code { font-family: Menlo, monospace; font-size: 18px; background: #fff; border: 2px solid #999; border-radius: 6px; padding: 8px; margin-top: 12px; white-space: pre; line-height: 1.5; align-self: flex-start; }
+  .title { position: absolute; left: 30px; top: 590px; font-size: 28px; font-weight: 700; }
+  .bar { position: absolute; left: 30px; height: 68px; box-sizing: border-box; border: 3px solid #222; border-radius: 0 34px 34px 0; background: #fff; font-size: 25px; line-height: 62px; padding-left: 18px; white-space: nowrap; }
+  .note { position: absolute; left: 30px; top: 866px; font-size: 22px; }
+</style>
+<body>
+  <div class="box" id="l2">
+    <div class="head">
+      <div class="name">イーサネット</div>
+      <div class="layer">リンク層　L2</div>
+      <div class="what">MAC アドレス<br>ARP、MTU</div>
+      <div class="ch">第10章</div>
+    </div>
+    <div class="box" id="l3">
+      <div class="head">
+        <div class="name">IP</div>
+        <div class="layer">インターネット層　L3</div>
+        <div class="what">IP アドレス<br>ルート、ICMP<br>NAT（ポートも使う）</div>
+        <div class="ch">第8・9章</div>
+      </div>
+      <div class="box" id="l4">
+        <div class="head">
+          <div class="name">TCP / UDP</div>
+          <div class="layer">トランスポート層　L4</div>
+          <div class="what">ポート番号<br>接続の状態（TCP）<br>SYN、FIN、RST</div>
+          <div class="ch">第5〜7章</div>
+        </div>
+        <div class="box" id="tls">
+          <div class="head">
+            <div class="name">TLS</div>
+            <div class="layer">層の番号はない</div>
+            <div class="what">暗号化と証明書<br>SNI<br>どこで終端するか</div>
+            <div class="ch">第4章</div>
+          </div>
+          <div class="box" id="l7">
+            <div class="name">HTTP</div>
+            <div class="layer">アプリケーション層<br>L7</div>
+            <div class="what">メソッド、パス<br>ヘッダー、本文</div>
+            <code>GET / HTTP/1.1
+Host: a.example.test</code>
+            <div class="ch">第3章</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="title">どこまで読むか（代表例）</div>
+  <div class="bar" style="top: 638px; width: 530px;">ルーター：IP まで（L3）</div>
+  <div class="bar" style="top: 714px; width: 815px;">NLB の TCP リスナー、セキュリティグループ、NACL：L4 まで</div>
+  <div class="bar" style="top: 790px; width: 1540px;">ALB、CloudFront、AWS WAF：HTTP の中身まで（L7）。HTTPS は TLS を解いた後に読む</div>
+
+  <div class="note">DNS はこの入れ子の1つの段ではなく、接続の前に行う別の通信（第11〜14章）。QUIC は TLS を含んで UDP の上に載る（第7章）。</div>
+</body>
+</html>
