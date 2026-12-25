@@ -6,7 +6,7 @@ macOS 26.2 と Node.js 26 で確認しています。Node.js 22.19 以上が必�
 
 | ファイル | 役割 |
 | --- | --- |
-| `server.ts` | `127.0.0.1:3100`。使っていない接続を閉じる時間は `KEEP_ALIVE_TIMEOUT`（ミリ秒、既定 2000） |
+| `server.ts` | `127.0.0.1:3100`。使っていない接続を閉じる時間は `DEMO_KEEP_ALIVE_MS`（ミリ秒、既定 2000） |
 | `proxy.ts` | `127.0.0.1:3101`。後ろへの接続を1本使い回す学習用の中継。8秒使わないと閉じる |
 
 ## 1. 使い回しを見る
@@ -44,7 +44,7 @@ curl -i http://127.0.0.1:3101/; sleep 5; curl -i http://127.0.0.1:3101/
 `server.ts` を Ctrl+C で止め、中継のアイドル時間（8秒）より長くして起動し直します。
 
 ```bash
-KEEP_ALIVE_TIMEOUT=10000 node server.ts
+DEMO_KEEP_ALIVE_MS=10000 node server.ts
 ```
 
 3 と同じコマンドで、2回目も `200 OK` になります。

@@ -1,6 +1,6 @@
 import { createServer } from 'node:http'
 
-const keepAliveTimeout = Number(process.env.KEEP_ALIVE_TIMEOUT ?? 2000)
+const keepAliveTimeout = Number(process.env.DEMO_KEEP_ALIVE_MS ?? 2000)
 
 const server = createServer((_req, res) => {
   const body = 'hello\n'

@@ -55,4 +55,9 @@ node server.ts
 ./capture.sh
 ```
 
-`capture.pcap` は `lo0` の通信だけです。
+`capture.sh` は、3200 番（`server.ts`）へ送ったあと、誰も待っていない 3299 番へも送り、ICMP も記録します。`capture.pcap` は `lo0` の通信だけです。分けて読むときは次のようにします。
+
+```bash
+tcpdump -r capture.pcap -n 'udp port 3200'
+tcpdump -r capture.pcap -n 'udp port 3299 or icmp'
+```
