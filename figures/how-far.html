@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 700px; font-family: 'Hiragino Sans', sans-serif; }
+  .row { display: flex; align-items: center; height: 120px; margin: 0 30px 22px; gap: 10px; }
+  .title { height: 70px; margin-bottom: 8px; padding-top: 16px; box-sizing: border-box; }
+  .who { width: 330px; flex: none; font-size: 30px; font-weight: 700; line-height: 1.4; }
+  .cell { box-sizing: border-box; width: 295px; flex: none; height: 110px; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 28px; line-height: 1.5; }
+  .title .cell { height: auto; font-size: 28px; font-weight: 700; }
+  .read { border: 6px solid #000; background: #fff3d6; font-weight: 700; }
+  .skip { border: 3px dashed #777; color: #444; background: repeating-linear-gradient(45deg, #fff 0 12px, #e8e8e8 12px 20px); }
+  .skip span { background: #fff; padding: 0 8px; }
+  .note { font-size: 26px; text-align: center; margin-top: 4px; }
+</style>
+<body>
+  <div class="row title">
+    <div class="who"></div>
+    <div class="cell">イーサネット L2</div>
+    <div class="cell">IP L3</div>
+    <div class="cell">TCP L4</div>
+    <div class="cell">HTTP L7</div>
+  </div>
+  <div class="row">
+    <div class="who">ルーター</div>
+    <div class="cell read">読む<br>MAC アドレス</div>
+    <div class="cell read">読む<br>宛先 IP アドレス</div>
+    <div class="cell skip"><span>読まない</span></div>
+    <div class="cell skip"><span>読まない</span></div>
+  </div>
+  <div class="row">
+    <div class="who">L4<br>ロードバランサー</div>
+    <div class="cell read">読む</div>
+    <div class="cell read">読む<br>IP アドレス</div>
+    <div class="cell read">読む<br>ポート番号</div>
+    <div class="cell skip"><span>読まない</span></div>
+  </div>
+  <div class="row">
+    <div class="who">L7<br>ロードバランサー</div>
+    <div class="cell read">読む</div>
+    <div class="cell read">読む</div>
+    <div class="cell read">読む</div>
+    <div class="cell read">読む<br>パス、Host</div>
+  </div>
+  <div class="row">
+    <div class="who">サーバー<br>（OS とアプリ）</div>
+    <div class="cell read">読む</div>
+    <div class="cell read">読む</div>
+    <div class="cell read">読む</div>
+    <div class="cell read">読む<br>すべて</div>
+  </div>
+  <div class="note">太枠は読む所、斜線の点線枠は自分の仕事では読まない所。外側（左）から順に開ける</div>
+</body>
+</html>
