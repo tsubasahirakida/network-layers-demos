@@ -4,15 +4,15 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-TCPDUMP_ARGS=(-i lo0 -n -U -w capture.pcap 'tcp port 3000')
+TCPDUMP_ARGS=(-i lo0 -n -U -w capture.pcap 'tcp port 3100')
 PATTERN='tcpdump -i lo0 -n -U -w capture.pcap'
 SERVER_PID=''
 LOG="$(mktemp)"
 
-# 別の開発サーバーが 3000 番を使っていると、その通信までファイルに入るので止める
-if lsof -nP -iTCP:3000 -sTCP:LISTEN >/dev/null 2>&1; then
-  echo '3000 番ポートを使っているプロセスがあります。止めてから実行してください。' >&2
-  lsof -nP -iTCP:3000 -sTCP:LISTEN >&2
+# 別の開発サーバーが 3100 番を使っていると、その通信までファイルに入るので止める
+if lsof -nP -iTCP:3100 -sTCP:LISTEN >/dev/null 2>&1; then
+  echo '3100 番ポートを使っているプロセスがあります。止めてから実行してください。' >&2
+  lsof -nP -iTCP:3100 -sTCP:LISTEN >&2
   exit 1
 fi
 
@@ -32,7 +32,7 @@ node server.ts &
 SERVER_PID=$!
 
 for _ in $(seq 50); do
-  if lsof -nP -a -p "$SERVER_PID" -iTCP:3000 -sTCP:LISTEN >/dev/null 2>&1; then
+  if lsof -nP -a -p "$SERVER_PID" -iTCP:3100 -sTCP:LISTEN >/dev/null 2>&1; then
     break
   fi
   sleep 0.1
@@ -54,7 +54,7 @@ if ! grep -q 'listening on' "$LOG"; then
   exit 1
 fi
 
-curl --noproxy '*' http://127.0.0.1:3000/
+curl --noproxy '*' http://127.0.0.1:3100/
 
 # 取りこぼさないように少し待ってから tcpdump を止める
 sleep 2

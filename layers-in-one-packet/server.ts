@@ -5,6 +5,6 @@ const server = createServer((_req, res) => {
   res.end('hello\n')
 })
 
-server.listen(3000, '127.0.0.1', () => {
-  console.log('listening on http://127.0.0.1:3000')
+server.listen(3100, '127.0.0.1', () => {
+  console.log('listening on http://127.0.0.1:3100')
 })
