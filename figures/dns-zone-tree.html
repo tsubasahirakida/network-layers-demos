@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { width: 1600px; height: 900px; font-family: 'Hiragino Sans', sans-serif; }
+  svg { display: block; }
+  text { fill: #111; }
+  .node { fill: #fff; stroke: #222; stroke-width: 3; }
+  .n { font-size: 30px; font-weight: 700; }
+  .z { fill: #f5f5f5; stroke: #000; stroke-width: 5; stroke-dasharray: 16 9; }
+  .zl { font-size: 27px; font-weight: 700; }
+  .edge { stroke: #222; stroke-width: 4; }
+  .cut { stroke: #000; stroke-width: 7; stroke-dasharray: 12 7; }
+  .note { font-size: 26px; }
+</style>
+<body>
+<svg width="1600" height="900" viewBox="0 0 1600 900">
+  <rect class="z" x="560" y="20" width="480" height="150" rx="20"/>
+  <text class="zl" x="580" y="55">ルートゾーン</text>
+
+  <rect class="z" x="250" y="230" width="360" height="160" rx="20"/>
+  <text class="zl" x="270" y="267">com ゾーン</text>
+
+  <rect class="z" x="70" y="450" width="760" height="300" rx="20"/>
+  <text class="zl" x="90" y="488">example.com ゾーン</text>
+
+  <rect class="z" x="880" y="560" width="660" height="320" rx="20"/>
+  <text class="zl" x="900" y="598">dev.example.com ゾーン</text>
+
+  <line class="cut" x1="740" y1="140" x2="430" y2="290"/>
+  <rect class="z" x="1020" y="230" width="360" height="160" rx="20"/>
+  <text class="zl" x="1360" y="267" text-anchor="end">jp ゾーン</text>
+  <line class="cut" x1="860" y1="140" x2="1180" y2="290"/>
+  <line class="cut" x1="430" y1="360" x2="430" y2="510"/>
+  <line class="edge" x1="340" y1="575" x2="250" y2="660"/>
+  <line class="cut" x1="530" y1="575" x2="1180" y2="630"/>
+  <line class="edge" x1="1200" y1="690" x2="1200" y2="780"/>
+
+  <rect class="node" x="710" y="70" width="180" height="75" rx="10"/>
+  <text class="n" x="800" y="118" text-anchor="middle">. ルート</text>
+
+  <rect class="node" x="340" y="290" width="180" height="75" rx="10"/>
+  <text class="n" x="430" y="338" text-anchor="middle">com</text>
+
+  <rect class="node" x="1110" y="290" width="180" height="75" rx="10"/>
+  <text class="n" x="1200" y="338" text-anchor="middle">jp</text>
+
+  <rect class="node" x="280" y="510" width="300" height="70" rx="10"/>
+  <text class="n" x="430" y="556" text-anchor="middle">example.com</text>
+
+  <rect class="node" x="100" y="660" width="330" height="70" rx="10"/>
+  <text class="n" x="265" y="706" text-anchor="middle">www.example.com</text>
+
+  <rect class="node" x="1040" y="630" width="330" height="70" rx="10"/>
+  <text class="n" x="1205" y="676" text-anchor="middle">dev.example.com</text>
+
+  <rect class="node" x="1005" y="780" width="400" height="70" rx="10"/>
+  <text class="n" x="1205" y="826" text-anchor="middle">api.dev.example.com</text>
+
+  <text class="note" x="1110" y="440">破線の枠：ゾーン</text>
+  <text class="note" x="1110" y="480">太い破線の線：委任</text>
+  <text class="note" x="1110" y="520">実線：同じゾーンの中</text>
+</svg>
+</body>
+</html>
