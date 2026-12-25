@@ -2,7 +2,7 @@
 
 VPC、パブリックサブネット、プライベートサブネット、Internet Gateway、NAT Gateway、EC2 を2台作り、ルートテーブルの違いと、インスタンスの中から見える値を確かめます。
 
-**AWS の料金がかかります。** NAT Gateway とパブリック IPv4 アドレスは、存在している時間に課金されます。確かめ終わったら、必ず `terraform destroy` を実行してください。料金は [VPC](https://aws.amazon.com/vpc/pricing/) と [EC2](https://aws.amazon.com/ec2/pricing/) の料金ページを見てください。
+**AWS の料金がかかります。** NAT Gateway とパブリック IPv4 アドレスは、存在している時間に課金されます。EC2 インスタンスとそのディスクにも料金がかかります。確かめ終わったら、必ず `terraform destroy` を実行してください。料金は [VPC](https://aws.amazon.com/vpc/pricing/) と [EC2](https://aws.amazon.com/ec2/pricing/) の料金ページを見てください。
 
 ## 前提
 
@@ -60,3 +60,5 @@ aws ssm send-command --profile personal --region ap-northeast-1 --document-name 
 ```bash
 terraform destroy
 ```
+
+終わったら、コンソールで `ch15-nat` の NAT Gateway の状態が Deleted になり、`ch15-nat` の Elastic IP が一覧にないことを確かめます。削除した NAT Gateway は、1時間ほど一覧に残ります。

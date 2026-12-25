@@ -38,6 +38,18 @@ curl -sS -o /dev/null -w '%{http_code} %{time_total}\n' http://<alb-dns-name>/
 | 504（接続できない） | `apply` に `-var allow_alb=false` を足す | 指定を外して `apply` |
 | NLB を足す | `apply` に `-var enable_nlb=true` を足す | そのまま `destroy` |
 
+502 の操作は、次のコマンドです。`<web-instance-id>` は、`terraform output instance_ids` で表示される `web` の値に置き換えます。
+
+```bash
+# サーバーを止める
+aws ssm send-command --profile personal --region ap-northeast-1 --document-name AWS-RunShellScript --instance-ids <web-instance-id> --parameters 'commands=["systemctl stop app"]'
+
+# 戻す
+aws ssm send-command --profile personal --region ap-northeast-1 --document-name AWS-RunShellScript --instance-ids <web-instance-id> --parameters 'commands=["systemd-run --unit=app python3 /srv/app/server.py"]'
+```
+
+`app` は `systemd-run` で作った一時的なユニットで、止めると定義も消えます。そのため、戻すときは `systemctl start` ではなく `systemd-run` を使います。
+
 `user_data.sh` のサーバーは、`X-Forwarded-For` があるリクエスト（ALB 経由）では、応答のたびに接続を閉じます。ALB がターゲットとの接続を使い回すと、セキュリティグループを変えても、すぐには 504 にならないことがあるためです。
 
 ## 片付け
