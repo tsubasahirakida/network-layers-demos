@@ -21,7 +21,7 @@ esac
 
 sudo -v
 
-PATTERN="tcpdump -i $IFACE -e -n -l -c 5 host $HOST"
+PATTERN="tcpdump -i $IFACE -e -n -l -c 5 icmp and host $HOST"
 OUT="$(mktemp)"
 LOG="$(mktemp)"
 
@@ -33,7 +33,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-sudo -n tcpdump -i "$IFACE" -e -n -l -c 5 "host $HOST" >"$OUT" 2>"$LOG" &
+sudo -n tcpdump -i "$IFACE" -e -n -l -c 5 "icmp and host $HOST" >"$OUT" 2>"$LOG" &
 TCPDUMP_JOB=$!
 
 ready=''
