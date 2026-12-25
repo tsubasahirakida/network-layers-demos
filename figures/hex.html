@@ -32,7 +32,7 @@
       <div class="item tcp"><b>② TCP のヘッダー</b>21〜52バイト目（32バイト）<br>0c1c（3100）、長さの桁 8</div>
       <div class="item http"><b>③ HTTP の文章</b>53バイト目から<br>4745 5420（GET と空白）</div>
     </div>
-    <div class="note">tcpdump -X の出力の先頭5行。太枠は本文の表で読む値</div>
+    <div class="note">tcpdump -X の出力の先頭5行。太枠は、本文で境目を見つけるのに使う値</div>
   </div>
   <script>
     // layers-in-one-packet/capture.pcap の GET を運ぶパケットの先頭80バイト
