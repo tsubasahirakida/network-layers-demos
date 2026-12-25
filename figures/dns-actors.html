@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { width: 1600px; height: 760px; font-family: 'Hiragino Sans', sans-serif; }
+  svg { display: block; }
+  text { fill: #111; }
+  .name { font-size: 32px; font-weight: 700; }
+  .what { font-size: 28px; }
+  .small { font-size: 25px; }
+  .box { stroke: #222; stroke-width: 3; }
+  .now > .box { stroke: #000; stroke-width: 10; }
+  .hide { display: none; }
+</style>
+<body>
+<svg width="1600" height="760" viewBox="0 0 1600 760">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#111"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="32" markerHeight="32" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <g id="stub">
+    <rect class="box" x="30" y="260" width="300" height="240" rx="14" fill="#f2f2f2"/>
+    <text class="name" x="180" y="315" text-anchor="middle" data-mark>スタブリゾルバー</text>
+    <text class="small" x="180" y="360" text-anchor="middle">PC やスマホの中</text>
+    <text class="what" x="180" y="430" text-anchor="middle">1回聞くだけ</text>
+  </g>
+
+  <g id="resolver">
+    <rect class="box" x="520" y="200" width="420" height="360" rx="14" fill="#e3f0fb"/>
+    <text class="name" x="730" y="255" text-anchor="middle" data-mark>フルサービスリゾルバー</text>
+    <text class="small" x="730" y="298" text-anchor="middle">1.1.1.1、8.8.8.8 など</text>
+    <text class="what" x="730" y="362" text-anchor="middle">代わりに聞いて回る</text>
+    <rect id="cache" x="560" y="400" width="340" height="120" rx="10" fill="#fff" stroke="#222" stroke-width="3" stroke-dasharray="10 7"/>
+    <text class="what" x="730" y="450" text-anchor="middle" id="cachelabel">キャッシュ</text>
+    <text class="small" x="730" y="493" text-anchor="middle">答えを TTL の間だけ覚える</text>
+  </g>
+
+  <line x1="332" y1="355" x2="514" y2="355" stroke="#111" stroke-width="4" marker-end="url(#a)"/>
+  <text class="small" x="425" y="335" text-anchor="middle">質問</text>
+  <line x1="514" y1="420" x2="336" y2="420" stroke="#111" stroke-width="4" marker-end="url(#a)"/>
+  <text class="small" x="425" y="460" text-anchor="middle">答え</text>
+
+  <text class="name" x="1330" y="45" text-anchor="middle">権威サーバー（答えを持つ）</text>
+
+  <g id="root">
+    <rect class="box" x="1110" y="70" width="440" height="165" rx="14" fill="#fff3d6"/>
+    <text class="name" x="1330" y="130" text-anchor="middle" data-mark>ルート</text>
+    <text class="small" x="1330" y="180" text-anchor="middle">com などの担当先を持つ</text>
+  </g>
+  <g id="tld">
+    <rect class="box" x="1110" y="300" width="440" height="165" rx="14" fill="#fff3d6"/>
+    <text class="name" x="1330" y="360" text-anchor="middle" data-mark>com</text>
+    <text class="small" x="1330" y="410" text-anchor="middle">example.com の担当先を持つ</text>
+  </g>
+  <g id="zone">
+    <rect class="box" x="1110" y="530" width="440" height="200" rx="14" fill="#fff3d6"/>
+    <text class="name" x="1330" y="580" text-anchor="middle" data-mark>example.com</text>
+    <rect id="zonebox" x="1150" y="602" width="360" height="106" rx="8" fill="#fff" stroke="#222" stroke-width="3"/>
+    <text class="small" x="1330" y="645" text-anchor="middle">ゾーン（レコードの一覧）</text>
+    <text class="small" x="1330" y="688" text-anchor="middle">A、NS、SOA など</text>
+  </g>
+
+  <line x1="944" y1="260" x2="1102" y2="150" stroke="#111" stroke-width="4" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="name" x="990" y="185">①</text>
+  <line x1="944" y1="385" x2="1102" y2="385" stroke="#111" stroke-width="4" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="name" x="1005" y="368">②</text>
+  <line x1="944" y1="510" x2="1102" y2="625" stroke="#111" stroke-width="4" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text class="name" x="990" y="610">③</text>
+
+  <g id="delegation" class="hide">
+    <line x1="1180" y1="238" x2="1180" y2="295" stroke="#000" stroke-width="8" stroke-dasharray="12 6" marker-end="url(#b)"/>
+    <text class="name" x="1215" y="278">★ 委任（NS レコード）</text>
+    <line x1="1180" y1="468" x2="1180" y2="525" stroke="#000" stroke-width="8" stroke-dasharray="12 6" marker-end="url(#b)"/>
+    <text class="name" x="1215" y="508">★ 委任（NS レコード）</text>
+  </g>
+</svg>
+<script>
+  // ?now=resolver | auth | delegation | zone | cache
+  const now = new URLSearchParams(location.search).get('now')
+  const mark = (id) => {
+    const g = document.getElementById(id)
+    g.classList.add('now')
+    const t = g.querySelector('[data-mark]')
+    t.textContent = '★ ' + t.textContent
+  }
+  if (now === 'resolver') mark('resolver')
+  if (now === 'auth') ['root', 'tld', 'zone'].forEach(mark)
+  if (now === 'delegation') document.getElementById('delegation').classList.remove('hide')
+  if (now === 'zone') {
+    mark('zone')
+    document.getElementById('zonebox').setAttribute('stroke-width', '9')
+  }
+  if (now === 'cache') {
+    const c = document.getElementById('cache')
+    c.setAttribute('stroke-width', '10')
+    c.removeAttribute('stroke-dasharray')
+    document.getElementById('cachelabel').textContent = '★ キャッシュ'
+  }
+</script>
+</body>
+</html>
