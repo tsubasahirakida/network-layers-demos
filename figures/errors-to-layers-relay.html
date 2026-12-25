@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 790px; font-family: 'Hiragino Sans', sans-serif; overflow: hidden; }
+  table { margin: 24px 30px; width: 1540px; border-collapse: separate; border-spacing: 0 16px; table-layout: fixed; }
+  th { font-size: 29px; padding: 0 10px 4px; }
+  td { height: 106px; font-size: 28px; padding: 0 18px; border-top: 3px solid #222; border-bottom: 3px solid #222; line-height: 1.45; }
+  td:first-child { border-left: 3px solid #222; border-radius: 10px 0 0 10px; background: #eee; font-weight: 700; }
+  td:last-child { border-right: 3px solid #222; border-radius: 0 10px 10px 0; background: #fff3d6; }
+  td.d { background: #e3f0fb; text-align: center; }
+  td.r { text-align: center; }
+  td.a { text-align: center; font-size: 40px; }
+  b { font-family: Menlo, 'Hiragino Sans', sans-serif; font-size: 32px; display: block; }
+</style>
+<body>
+  <table>
+    <colgroup><col style="width:520px"><col style="width:460px"><col style="width:100px"><col style="width:460px"></colgroup>
+    <tr><th>後ろで起きていること</th><th>直接つなぐと<br>（curl → 後ろ）</th><th></th><th>中継を通すと<br>（curl → 中継 → 後ろ）</th></tr>
+    <tr><td>そのポートで誰も待っていない</td><td class="d"><b>refused</b>curl (7)</td><td class="a">→</td><td class="r"><b>502</b>Bad Gateway</td></tr>
+    <tr><td>何も返さずに接続を閉じる</td><td class="d"><b>Empty reply</b>curl (52)</td><td class="a">→</td><td class="r"><b>502</b>Bad Gateway</td></tr>
+    <tr><td>SYN に返事がない</td><td class="d"><b>timeout</b>curl (28)</td><td class="a">→</td><td class="r"><b>504</b>Gateway Timeout</td></tr>
+    <tr><td>接続はできたが、返事がない</td><td class="d"><b>timeout</b>curl (28)</td><td class="a">→</td><td class="r"><b>504</b>Gateway Timeout</td></tr>
+    <tr><td>送り先が1つもない</td><td class="d">（直接には当てはまらない）</td><td class="a">→</td><td class="r"><b>503</b>Service Unavailable</td></tr>
+  </table>
+</body>
+</html>

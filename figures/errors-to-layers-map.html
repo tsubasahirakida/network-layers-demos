@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; color: #111; }
+  body { width: 1600px; height: 980px; font-family: 'Hiragino Sans', sans-serif; position: relative; overflow: hidden; }
+  div { box-sizing: border-box; }
+  .abs { position: absolute; }
+  .title { left: 30px; top: 22px; font-size: 32px; font-weight: 700; }
+  .node { top: 92px; height: 74px; border: 4px solid #222; border-radius: 12px; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; background: #fff; }
+  .line { top: 127px; height: 5px; background: #222; }
+  .col { top: 208px; width: 296px; height: 640px; border: 3px solid #222; border-radius: 10px; padding: 14px 16px; }
+  .head { font-size: 29px; font-weight: 700; line-height: 1.35; height: 88px; }
+  .err { border: 3px solid #222; background: #fff; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 22px; line-height: 1.45; }
+  .err b { display: block; font-size: 29px; font-family: Menlo, 'Hiragino Sans', sans-serif; }
+  .who { position: absolute; left: 16px; right: 16px; bottom: 14px; font-size: 23px; line-height: 1.5; border-top: 2px dashed #222; padding-top: 10px; }
+  .bar { left: 30px; top: 880px; width: 1500px; height: 22px; background: #333; }
+  .tip { left: 1530px; top: 866px; border-left: 42px solid #333; border-top: 25px solid transparent; border-bottom: 25px solid transparent; }
+  .foot { left: 30px; top: 920px; font-size: 28px; }
+</style>
+<body>
+  <div class="abs title">エラーの地図：どこまで届いて、誰が返したか</div>
+
+  <div class="abs line" style="left:200px; width:1200px"></div>
+  <div class="abs node" style="left:30px; width:240px">クライアント</div>
+  <div class="abs node" style="left:962px; width:296px">中継（ALB など）</div>
+  <div class="abs node" style="left:1330px; width:240px">アプリ</div>
+
+  <div class="abs col" style="left:30px; background:#f1ecf9">
+    <div class="head">① 名前が<br>引けない</div>
+    <div class="err"><b>curl: (6)</b>Could not resolve host</div>
+    <div class="err"><b>ENOTFOUND</b>Node.js の fetch</div>
+    <div class="who">相手には何も送っていない</div>
+  </div>
+  <div class="abs col" style="left:341px; background:#e3f0fb">
+    <div class="head">② 接続できない<br>（L3・L4）</div>
+    <div class="err"><b>refused</b>curl は (7)。相手の側から RST が返った</div>
+    <div class="err"><b>timeout</b>curl は (28)。SYN に返事がない</div>
+    <div class="who">HTTP はまだ送っていない</div>
+  </div>
+  <div class="abs col" style="left:652px; background:#efe6fb">
+    <div class="head">③ TLS が<br>通らない</div>
+    <div class="err"><b>curl: (35)</b>ハンドシェイクの失敗</div>
+    <div class="err"><b>curl: (60)</b>証明書の検証の失敗</div>
+    <div class="who">TCP の接続はできた</div>
+  </div>
+  <div class="abs col" style="left:963px; background:#fff3d6; border-width:6px">
+    <div class="head">④ 中継が返す<br>★ HTTP で届く</div>
+    <div class="err"><b>502</b>後ろに断られた、切られた、返事が壊れている</div>
+    <div class="err"><b>503</b>送り先がない</div>
+    <div class="err"><b>504</b>後ろから時間内に返事がない</div>
+    <div class="who">中継までは届いた</div>
+  </div>
+  <div class="abs col" style="left:1274px; background:#e6f4e4">
+    <div class="head">⑤ アプリが返す<br>★ HTTP で届く</div>
+    <div class="err"><b>404・500</b>アプリの処理の結果（中継はそのまま渡す）</div>
+    <div class="who">アプリまで届いた</div>
+  </div>
+
+  <div class="abs bar"></div>
+  <div class="abs tip"></div>
+  <div class="abs foot">右の列ほど、遠くまで届いている。403 は ④ と ⑤ のどちらも返すので、ヘッダーと本文で見分ける</div>
+</body>
+</html>
